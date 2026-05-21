@@ -37,16 +37,27 @@ app.use("/users", userRoutes);
 app.use("/customers", customerRoutes);
 
 
+// ROOT ROUTE
+app.get("/", (req, res) => {
+
+    res.send(
+        "CRM Backend Running Successfully"
+    );
+
+});
+
+
 // DATABASE CONNECT
 dbConnection();
 
 
 // SERVER
-const PORT = process.env.port || 8081;
+const PORT = process.env.PORT || 8081;
 
 app.listen(PORT, () => {
 
     console.log(
         `Server running on port ${PORT}`
     );
+
 });
